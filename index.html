@@ -236,9 +236,10 @@ function applyLUT(d,T,s){
    d[i+c]=d[i+c]+(v-d[i+c])*s}}
 }
 let model=null;
+const AI_SCALE=.5; /* 強度 100% 時套用模型原始效果的比例 */
 const zeroP=()=>Object.fromEntries(K.map(k=>[k[0],0]));
 const basePar=it=>mode=='ai'?zeroP():scaled(it.auto);
-function enhance(im,it){if(mode=='ai')applyLUT(im.data,mixLUT(model,it.w),strength);adjust(im,it.p)}
+function enhance(im,it){if(mode=='ai')applyLUT(im.data,mixLUT(model,it.w),strength*AI_SCALE);adjust(im,it.p)}
 
 /* ---------- 讀圖 ---------- */
 const drawTo=(bmp,max)=>{const s=max?Math.min(1,max/Math.max(bmp.width,bmp.height)):1,c=document.createElement('canvas');

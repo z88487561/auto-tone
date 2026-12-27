@@ -33,3 +33,7 @@ https://z88487561.github.io/auto-tone/
 | `icon.svg`、`icons/` | 網站及安裝圖示 |
 
 本專案沒有外部執行期相依套件。
+
+## AI 模型
+
+`model.bin` 轉自 [Image-Adaptive-3DLUT](https://github.com/HuiZeng/Image-Adaptive-3DLUT)（Zeng 等，Apache-2.0）的 sRGB 預訓練權重（轉為半精度），訓練資料為 MIT-Adobe FiveK。授權全文見 `LICENSE-3DLUT`。
